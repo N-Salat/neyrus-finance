@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Neyrus Finance | Girl Boss Edition</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            NEYRUS<span>.</span>
+            <small>GIRL BOSS FINANCE</small>
+        </div>
+
+        <div class="welcome">
+            Welcome back, CEO ♡
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <p>YOUR FINANCIAL EMPIRE</p>
+            <h1>Money looks good on you.</h1>
+            <p>Take control. Build wealth. Live beautifully.</p>
+        </section>
+
+        <section class="dashboard">
+
+            <div class="card balance">
+                <p>Total Balance</p>
+                <h2 id="balance">KSh 0.00</h2>
+                <span>Your money, your rules ♡</span>
+            </div>
+
+            <div class="card">
+                <p>Total Income</p>
+                <h2 id="income">KSh 0.00</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Expenses</p>
+                <h2 id="expenses">KSh 0.00</h2>
+            </div>
+
+        </section>
+
+        <section class="content">
+
+            <div class="panel">
+                <h2>Add Transaction ✨</h2>
+
+                <form id="transactionForm">
+
+                    <label>Transaction type</label>
+
+                    <select id="type">
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+
+                    <label>Description</label>
+
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="e.g. Salary, Shopping..."
+                        required
+                    >
+
+                    <label>Amount (KSh)</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                    <button type="submit">Add Transaction +</button>
+
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>My Savings Goal 🎀</h2>
+
+                <label>Target amount (KSh)</label>
+
+                <input
+                    type="number"
+                    id="goal"
+                    placeholder="Set your target"
+                    min="1"
+                    step="0.01"
+                >
+
+                <button onclick="saveGoal()">Save Goal</button>
+
+                <p class="progress-text" id="progressText">
+                    0% completed
+                </p>
+
+                <div class="progress-container">
+                    <div id="progressBar"></div>
+                </div>
+
+                <p class="motivation">
+                    Small steps create big fortunes. ♡
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="panel history">
+
+            <h2>Transaction History 🥂</h2>
+
+            <div id="transactionList">
+                <p class="empty">No transactions yet.</p>
+            </div>
+
+        </section>
+
+        <section class="panel backup">
+            <h2>Data Backup</h2>
+            <p class="backup-description" id="backupHelp">
+                Save a copy of your transactions and savings goal on your device, or restore them from a backup file.
+            </p>
+            <div class="backup-actions">
+                <button type="button" id="exportBackup">Download Backup</button>
+                <button type="button" id="chooseBackup">Restore Backup</button>
+            </div>
+            <input type="file" id="backupFile" accept=".json,application/json" hidden>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>NEYRUS FINANCE © 2026</p>
+        <p>Pretty mind. Smart money. Big dreams. ♡</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
